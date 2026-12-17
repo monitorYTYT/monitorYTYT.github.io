@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARISMA YouTube Monitor — アプリ紹介とプライバシーポリシー</title>
+<style>
+  :root {
+    --ink: #1c1e21;
+    --ink-soft: #55585e;
+    --paper: #ffffff;
+    --wash: #f2f4f6;
+    --accent: #b3282d;
+    --accent-soft: #f7e9ea;
+    --line: #dcdfe3;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.9;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    border-top: 6px solid var(--accent);
+    padding: 56px 0 40px;
+    background: var(--wash);
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+  .lede { color: var(--ink-soft); margin-top: 12px; font-size: 15px; }
+
+  main { padding: 48px 0 64px; }
+  section { margin-bottom: 48px; }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    letter-spacing: 0.03em;
+  }
+  p + p { margin-top: 12px; }
+  p { color: var(--ink); font-size: 15.5px; }
+
+  ul, ol { padding-left: 1.4em; font-size: 15.5px; }
+  li + li { margin-top: 8px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    margin-top: 6px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--wash); font-weight: 700; font-size: 13.5px; }
+  td { color: var(--ink-soft); }
+  td.k { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+  .note {
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-top: 16px;
+  }
+  .note strong { color: var(--accent); }
+
+  code {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 48px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 560px) {
+    h1 { font-size: 24px; }
+    body { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">PERSONAL TOOL</span>
+    <h1>CHARISMA YouTube Monitor</h1>
+    <p class="lede">YouTubeチャンネルのMV再生回数を自動で見守り、記録的な伸びをSlackに通知する、個人利用のための小さなツールです。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>このツールについて</h2>
+    <p>CHARISMA YouTube Monitor は、個人が自身の管理用に運用している自動監視スクリプトです。Google Apps Script（Googleが提供するスクリプト実行環境）上で動作し、YouTube Data API を通じて公開されている動画の再生回数を定期的に取得します。</p>
+    <p>取得した再生回数が一定の節目（たとえば10万回など）を通過したときに、その記録を Slack のチャンネルへ通知します。誰かのアカウントに代わりに何かを行うものではありません。</p>
+  </section>
+
+  <section>
+    <h2>アクセスしている情報</h2>
+    <table>
+      <tr><th>対象</th><th>内容</th></tr>
+      <tr><td class="k">YouTube の公開データ</td><td>監視対象チャンネルの動画タイトル・動画ID・再生回数など、誰でも閲覧できる公開情報のみ</td></tr>
+      <tr><td class="k">保存するデータ</td><td>動画ごとの基準値などの数値を、スクリプト自身の設定領域（Script Properties）に保存</td></tr>
+      <tr><td class="k">送信先</td><td>運用者自身が管理する Slack チャンネルへの通知のみ</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>おこなわないこと</h2>
+    <ul>
+      <li>ユーザーの個人情報・アカウント情報の収集</li>
+      <li>YouTube や Google アカウントのデータ（視聴履歴・登録チャンネルなど非公開データ）へのアクセス</li>
+      <li>第三者へのデータの提供・販売</li>
+      <li>広告配信、トラッキング、Cookie による追跡</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>プライバシーポリシー</h2>
+    <p>本ツールは、ユーザー個人を特定できる情報を一切収集しません。取り扱うのは YouTube が一般に公開している動画の統計情報のみであり、その処理結果はツールの運用者本人が管理する Slack チャンネルに通知されるだけです。データは本人の管理下にある設定領域に保存され、外部サービスへ送信されることはありません。</p>
+    <p>本ページは上記ツールの紹介とプライバシーポリシーの公開を目的としたページです。ご不明な点がある場合は、このアプリの運用者までお問い合わせください。</p>
+    <div class="note">
+      <strong>お問い合わせについて</strong><br>
+      本ツールは個人利用のためのものであり、第三者への提供・サービスとしての提供はおこなっておりません。本ページに掲載している内容についてご質問がある場合は、アプリの認証画面に表示される運用者宛にご連絡いただくか、このページの公開者までお知らせください。
+    </div>
+  </section>
+
+  <section>
+    <h2>利用している技術</h2>
+    <ul>
+      <li><code>Google Apps Script</code> — 定期実行（時間主導型トリガー）</li>
+      <li><code>YouTube Data API v3</code> — 公開統計情報の取得（API キー方式）</li>
+      <li><code>Slack Incoming Webhook</code> — 通知の送信</li>
+    </ul>
+    <p style="margin-top:14px">このアプリが要求する OAuth スコープは、スクリプト自身の実行に必要な非機密スコープのみです（<code>script.external_request</code> / <code>script.scriptapp</code>）。Google アカウントのデータへアクセスするスコープは要求しません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>CHARISMA YouTube Monitor — 個人利用の自動監視ツール / 最終更新: 2026年12月</p>
+  </div>
+</footer>
+
+</body>
+</html>
